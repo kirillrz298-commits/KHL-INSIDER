@@ -66,15 +66,15 @@ export function renderRadarChart(metrics, teamAName, teamBName) {
       <svg width="100%" viewBox="0 0 ${size} ${size}" style="max-width:270px;overflow:visible;">
         ${rings}
         ${axes}
-        <polygon points="${polyB}" fill="rgba(77,163,255,0.20)" stroke="#4DA3FF" stroke-width="2" stroke-linejoin="round"/>
-        <polygon points="${polyA}" fill="rgba(0,232,121,0.22)" stroke="#00E879" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="${polyB}" fill="rgba(56,189,248,0.20)" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="${polyA}" fill="rgba(255,90,54,0.24)" stroke="#FF5A36" stroke-width="2.2" stroke-linejoin="round"/>
       </svg>
       <div style="display:flex;gap:16px;font-size:11.5px;font-weight:700;">
         <span style="display:inline-flex;align-items:center;gap:6px;color:var(--text-primary);">
-          <i style="width:10px;height:10px;border-radius:3px;background:#00E879;display:inline-block;"></i>${teamAName}
+          <i style="width:10px;height:10px;border-radius:3px;background:#FF5A36;display:inline-block;"></i>${teamAName}
         </span>
         <span style="display:inline-flex;align-items:center;gap:6px;color:var(--text-primary);">
-          <i style="width:10px;height:10px;border-radius:3px;background:#4DA3FF;display:inline-block;"></i>${teamBName}
+          <i style="width:10px;height:10px;border-radius:3px;background:#38BDF8;display:inline-block;"></i>${teamBName}
         </span>
       </div>
     </div>
@@ -93,7 +93,7 @@ export function renderMomentumChart(points, homeAbbr, awayAbbr) {
     const barW = Math.max(5, step * 0.68);
     const mag = Math.min(44, Math.abs(val) * 0.44);
     const y = val >= 0 ? mid - mag : mid;
-    const color = val >= 0 ? '#00E879' : '#4DA3FF';
+    const color = val >= 0 ? '#FF5A36' : '#38BDF8';
     return `<rect x="${(x - barW / 2 + 6).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, mag).toFixed(1)}" rx="2.5" fill="${color}" opacity="0.86"/>`;
   }).join('');
 
@@ -102,7 +102,7 @@ export function renderMomentumChart(points, homeAbbr, awayAbbr) {
       <div class="row-between" style="font-size:10.5px;font-weight:700;color:var(--text-muted);">
         <span style="color:var(--accent);">${homeAbbr} ▲</span>
         <span>Индекс давления (по отрезкам)</span>
-        <span style="color:#4DA3FF;">▼ ${awayAbbr}</span>
+        <span style="color:#38BDF8;">▼ ${awayAbbr}</span>
       </div>
       <svg width="100%" viewBox="0 0 ${w + 12} ${h}" style="background:var(--bg-secondary);border-radius:12px;border:1px solid var(--border);padding:4px 0;">
         <line x1="0" y1="${mid}" x2="${w + 12}" y2="${mid}" stroke="rgba(146,153,168,0.28)" stroke-dasharray="3 3"/>
@@ -131,8 +131,8 @@ export function renderShotsByPeriodChart(periods, homeAbbr, awayAbbr) {
             <div style="width:16px;height:${Math.max(8, hPct * 0.56)}px;background:var(--accent);border-radius:4px 4px 2px 2px;"></div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end;">
-            <span style="font-size:10px;font-weight:700;color:#4DA3FF;">${p.awayShots || 0}</span>
-            <div style="width:16px;height:${Math.max(8, aPct * 0.56)}px;background:#4DA3FF;border-radius:4px 4px 2px 2px;"></div>
+            <span style="font-size:10px;font-weight:700;color:#38BDF8;">${p.awayShots || 0}</span>
+            <div style="width:16px;height:${Math.max(8, aPct * 0.56)}px;background:#38BDF8;border-radius:4px 4px 2px 2px;"></div>
           </div>
         </div>
         <span style="font-size:10.5px;font-weight:700;color:var(--text-secondary);">${p.label}</span>
@@ -144,7 +144,7 @@ export function renderShotsByPeriodChart(periods, homeAbbr, awayAbbr) {
     <div style="display:flex;flex-direction:column;gap:8px;">
       <div class="row-between" style="font-size:11px;color:var(--text-muted);font-weight:600;">
         <span>Броски в створ по периодам</span>
-        <span><b style="color:var(--accent);">${homeAbbr}</b> / <b style="color:#4DA3FF;">${awayAbbr}</b></span>
+        <span><b style="color:var(--accent);">${homeAbbr}</b> / <b style="color:#38BDF8;">${awayAbbr}</b></span>
       </div>
       <div style="display:flex;gap:10px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:12px 10px 8px;">
         ${rows}

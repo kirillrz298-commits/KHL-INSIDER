@@ -41,11 +41,11 @@ LIVE_STATES = {
 
 DEFAULT_TEAM_COLORS = {
     "16": ["#D71920", "#4DA3FF"],   # ЦСКА
-    "26": ["#C8102E", "#00E879"],   # Локомотив
+    "26": ["#C8102E", "#FFFFFF"],   # Локомотив
     "29": ["#0B4EA2", "#E11D48"],   # СКА
     "17": ["#DC2626", "#FFFFFF"],   # Спартак
     "24": ["#1656B4", "#FFFFFF"],   # Динамо М
-    "38": ["#006BB6", "#00E879"],   # Динамо Мн
+    "38": ["#006BB6", "#38BDF8"],   # Динамо Мн
     "10": ["#DC2626", "#FBBF24"],   # Авангард
     "28": ["#1E293B", "#FFFFFF"],   # Трактор
     "46": ["#00A3E0", "#FCD116"],   # Барыс
@@ -238,7 +238,7 @@ class KhlLiveClient:
                 "conferenceLabel": t.get("conference") or "",
                 "division": t.get("division") or "",
                 "arena": t.get("arena", {}).get("name") if isinstance(t.get("arena"), dict) else "",
-                "colors": DEFAULT_TEAM_COLORS.get(tid, ["#1E293B", "#00E879"]),
+                "colors": DEFAULT_TEAM_COLORS.get(tid, ["#1E293B", "#FF5A36"]),
             }
         self._teams_map = teams_map
         return {
@@ -297,7 +297,7 @@ class KhlLiveClient:
                     "conferenceLabel": "",
                     "division": "",
                     "arena": "",
-                    "colors": DEFAULT_TEAM_COLORS.get(tid, ["#1E293B", "#00E879"]),
+                    "colors": DEFAULT_TEAM_COLORS.get(tid, ["#1E293B", "#FF5A36"]),
                 }
 
         hs, as_ = parse_score_pair(ev.get("score"))
@@ -704,7 +704,7 @@ class KhlLiveClient:
                     "conference": r.get("conference_key") or "west",
                     "conferenceLabel": r.get("conference") or "",
                     "division": r.get("division") or "",
-                    "colors": DEFAULT_TEAM_COLORS.get(tid, ["#1E293B", "#00E879"]),
+                    "colors": DEFAULT_TEAM_COLORS.get(tid, ["#1E293B", "#FF5A36"]),
                 }
             return {
                 "teamId": tid,

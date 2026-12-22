@@ -160,7 +160,7 @@ export async function renderToolsPage(container, params = {}) {
                 <button type="button" data-open-team="${teamB.id}" style="display:flex;flex-direction:column;align-items:center;gap:5px;">
                   ${teamCrest(teamB, 48)}
                   <b style="font-size:13px;">${teamB.name}</b>
-                  <span style="font-size:11px;color:#4DA3FF;font-weight:700;">${rB.points} очк. • ${rB.rank} место</span>
+                  <span style="font-size:11px;color:#38BDF8;font-weight:700;">${rB.points} очк. • ${rB.rank} место</span>
                 </button>
               </div>
 
@@ -280,7 +280,7 @@ export async function renderToolsPage(container, params = {}) {
                     <div class="h2h-stat__lbl">Встреч</div>
                   </div>
                   <div class="h2h-stat">
-                    <div class="h2h-stat__num" style="color:#4DA3FF;">${h2h.winsB}</div>
+                    <div class="h2h-stat__num" style="color:#38BDF8;">${h2h.winsB}</div>
                     <div class="h2h-stat__lbl">${tB.name}</div>
                   </div>
                 </div>

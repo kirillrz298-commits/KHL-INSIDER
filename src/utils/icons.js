@@ -55,9 +55,9 @@ export function icon(name, size = 18, opts = {}) {
 // Custom original KHL IQ brand logo mark (hockey stick + puck + analytics pulse)
 export function brandLogoSvg(size = 22) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-    <path d="M4 20.5L11.5 13L15.5 16.5L23.5 7.5" stroke="#00E879" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="23.5" cy="7.5" r="2.6" fill="#00E879"/>
-    <ellipse cx="9" cy="22.5" rx="5.2" ry="2.2" fill="#FFFFFF" fill-opacity="0.9"/>
-    <path d="M5.5 15.5L9.5 12" stroke="#00B85C" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M4 20.5L11.5 13L15.5 16.5L23.5 7.5" stroke="#FF5A36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23.5" cy="7.5" r="2.8" fill="#FF5A36"/>
+    <ellipse cx="9" cy="22.5" rx="5.2" ry="2.2" fill="#F8FAFC" fill-opacity="0.92"/>
+    <path d="M5.5 15.5L9.5 12" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
   </svg>`;
 }

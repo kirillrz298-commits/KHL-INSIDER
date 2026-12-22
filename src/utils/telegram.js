@@ -24,7 +24,7 @@ export function initTelegramApp(theme = 'dark') {
 
 export function applyTelegramChrome(theme = 'dark') {
   const app = tg();
-  const bg = theme === 'light' ? '#F2F5F9' : '#08090D';
+  const bg = theme === 'light' ? '#F4F6FB' : '#0B0D14';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', bg);
 

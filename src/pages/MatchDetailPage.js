@@ -119,7 +119,7 @@ export async function renderMatchDetailPage(container, params = {}, opts = {}) {
             <div class="row-between" style="font-size:12px;font-weight:800;">
               <span style="color:var(--accent);">${home?.name}</span>
               <span style="color:var(--text-muted);">Статистика матча</span>
-              <span style="color:#4DA3FF;">${away?.name}</span>
+              <span style="color:#38BDF8;">${away?.name}</span>
             </div>
             ${renderStatBar({ label: 'Всего бросков', home: s.shots?.[0], away: s.shots?.[1] })}
             ${renderStatBar({ label: 'Броски в створ', home: s.sog?.[0], away: s.sog?.[1] })}
@@ -201,7 +201,7 @@ export async function renderMatchDetailPage(container, params = {}, opts = {}) {
                 <div class="h2h-stat__lbl">Игр</div>
               </div>
               <div class="h2h-stat">
-                <div class="h2h-stat__num" style="color:#4DA3FF;">${h2h?.winsB || 0}</div>
+                <div class="h2h-stat__num" style="color:#38BDF8;">${h2h?.winsB || 0}</div>
                 <div class="h2h-stat__lbl">${away?.name}</div>
               </div>
             </div>

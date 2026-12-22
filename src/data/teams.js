@@ -1,10 +1,10 @@
 // Dynamic KHL teams registry — populated live from /api/teams (official KHL IDs & PNG logos)
 
 export let TEAMS = [
-  { id: '26', name: 'Локомотив', fullName: 'Локомотив Ярославль', city: 'Ярославль', abbr: 'ЛОК', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Тарасова', arena: 'Арена-2000 Локомотив', colors: ['#C8102E', '#00E879'] },
+  { id: '26', name: 'Локомотив', fullName: 'Локомотив Ярославль', city: 'Ярославль', abbr: 'ЛОК', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Тарасова', arena: 'Арена-2000 Локомотив', colors: ['#C8102E', '#FFFFFF'] },
   { id: '16', name: 'ЦСКА', fullName: 'ЦСКА Москва', city: 'Москва', abbr: 'ЦСКА', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Тарасова', arena: 'ЦСКА Арена', colors: ['#D71920', '#4DA3FF'] },
   { id: '24', name: 'Динамо М', fullName: 'Динамо Москва', city: 'Москва', abbr: 'ДИН', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Тарасова', arena: 'ВТБ Арена', colors: ['#1656B4', '#FFFFFF'] },
-  { id: '38', name: 'Динамо Мн', fullName: 'Динамо Минск', city: 'Минск', abbr: 'ДМН', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Тарасова', arena: 'Минск-Арена', colors: ['#006BB6', '#00E879'] },
+  { id: '38', name: 'Динамо Мн', fullName: 'Динамо Минск', city: 'Минск', abbr: 'ДМН', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Тарасова', arena: 'Минск-Арена', colors: ['#006BB6', '#38BDF8'] },
   { id: '29', name: 'СКА', fullName: 'СКА Санкт-Петербург', city: 'Санкт-Петербург', abbr: 'СКА', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Боброва', arena: 'СКА Арена', colors: ['#0B4EA2', '#E11D48'] },
   { id: '17', name: 'Спартак', fullName: 'Спартак Москва', city: 'Москва', abbr: 'СПА', conference: 'west', conferenceLabel: 'Западная конференция', division: 'Дивизион Боброва', arena: 'Мегаспорт', colors: ['#DC2626', '#FFFFFF'] },
   { id: '10', name: 'Авангард', fullName: 'Авангард Омск', city: 'Омск', abbr: 'АВГ', conference: 'east', conferenceLabel: 'Восточная конференция', division: 'Дивизион Чернышева', arena: 'G-Drive Арена', colors: ['#DC2626', '#FBBF24'] },

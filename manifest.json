@@ -4,7 +4,7 @@
   "description": "Telegram Mini App с аналитикой, матчами, таблицами и новостями КХЛ",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#08090D",
-  "theme_color": "#00E879",
+  "background_color": "#0B0D14",
+  "theme_color": "#FF5A36",
   "lang": "ru"
 }

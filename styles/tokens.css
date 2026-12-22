@@ -1,68 +1,75 @@
-/* KHL IQ Design Tokens — Premium Dark Hockey Analytics */
+/* KHL IQ Design Tokens — Crimson Ice Arena Edition */
 
 :root,
 [data-theme="dark"] {
-  /* Core Surfaces */
-  --bg-primary: #08090D;
-  --bg-shell: #08090D;
-  --bg-outer: #040507;
-  --bg-card: #11141F;
-  --bg-card-hover: #151927;
-  --bg-secondary: #191D2A;
-  --bg-tertiary: #202536;
-  --bg-glass: rgba(17, 20, 31, 0.84);
-  --bg-nav: rgba(11, 13, 20, 0.92);
+  /* Core Surfaces (Midnight Arena Graphite) */
+  --bg-primary: #0B0D14;
+  --bg-shell: #0B0D14;
+  --bg-outer: #06070B;
+  --bg-card: #141824;
+  --bg-card-hover: #1B2133;
+  --bg-secondary: #1D2335;
+  --bg-tertiary: #262E45;
+  --bg-glass: rgba(11, 13, 20, 0.82);
+  --bg-nav: rgba(17, 21, 33, 0.90);
 
-  /* Accents */
-  --accent: #00E879;
-  --accent-dark: #00B85C;
-  --accent-soft: rgba(0, 232, 121, 0.12);
-  --accent-border: rgba(0, 232, 121, 0.28);
-  --accent-glow: 0 0 18px rgba(0, 232, 121, 0.35);
-  --accent-glow-soft: 0 8px 28px rgba(0, 232, 121, 0.14);
+  /* Primary Accent — Broadcast Flame Coral */
+  --accent: #FF5A36;
+  --accent-dark: #E03E1A;
+  --accent-soft: rgba(255, 90, 54, 0.14);
+  --accent-border: rgba(255, 90, 54, 0.34);
+  --accent-glow: 0 0 20px rgba(255, 90, 54, 0.42);
+  --accent-glow-soft: 0 10px 28px rgba(255, 90, 54, 0.16);
+
+  /* Secondary Accent — Glacier Ice Blue */
+  --accent-2: #38BDF8;
+  --accent-2-soft: rgba(56, 189, 248, 0.14);
+  --accent-2-border: rgba(56, 189, 248, 0.32);
 
   /* Semantic Status Colors */
-  --live: #FF4545;
-  --live-soft: rgba(255, 69, 69, 0.14);
-  --live-border: rgba(255, 69, 69, 0.35);
-  --warn: #FFB020;
-  --warn-soft: rgba(255, 176, 32, 0.14);
-  --warn-border: rgba(255, 176, 32, 0.32);
-  --info: #4DA3FF;
-  --info-soft: rgba(77, 163, 255, 0.14);
-  --loss: #FF5C5C;
+  --live: #FF2E54;
+  --live-soft: rgba(255, 46, 84, 0.15);
+  --live-border: rgba(255, 46, 84, 0.42);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.34);
+  --info: #38BDF8;
+  --info-soft: rgba(56, 189, 248, 0.14);
+  --loss: #F43F5E;
 
   /* Typography */
-  --text-primary: #FFFFFF;
-  --text-secondary: #9299A8;
-  --text-muted: #646B7A;
-  --text-on-accent: #05160D;
+  --text-primary: #F8FAFC;
+  --text-secondary: #98A2B8;
+  --text-muted: #667085;
+  --text-on-accent: #FFFFFF;
 
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.065);
-  --border-strong: rgba(255, 255, 255, 0.12);
-  --divider: rgba(255, 255, 255, 0.05);
+  /* Borders & Highlights */
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --divider: rgba(255, 255, 255, 0.055);
+  --inset-light: inset 0 1px 0 rgba(255, 255, 255, 0.055);
 
   /* Shadows */
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
-  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.36);
+  --shadow-elevated: 0 18px 44px rgba(0, 0, 0, 0.62);
 
-  /* Fonts */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Unbounded', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Fonts (Full Cyrillic Support) */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Unbounded', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Radii */
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  /* Sportier Sharper Radii */
+  --radius-xs: 7px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
   --radius-full: 999px;
 
   /* Layout */
   --app-max-width: 480px;
-  --header-height: 60px;
-  --nav-height: 68px;
+  --header-height: 62px;
+  --nav-height: 76px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
@@ -74,42 +81,47 @@
 
 /* Optional Light Ice Theme (switched from Profile) */
 [data-theme="light"] {
-  --bg-primary: #F2F5F9;
-  --bg-shell: #F2F5F9;
-  --bg-outer: #E2E7EF;
+  --bg-primary: #F4F6FB;
+  --bg-shell: #F4F6FB;
+  --bg-outer: #E3E8F2;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #F7F9FC;
-  --bg-secondary: #EAEFF6;
-  --bg-tertiary: #DFE6F0;
-  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #F8FAFD;
+  --bg-secondary: #EAEFF7;
+  --bg-tertiary: #DEE5F1;
+  --bg-glass: rgba(244, 246, 251, 0.88);
   --bg-nav: rgba(255, 255, 255, 0.94);
 
-  --accent: #00B85C;
-  --accent-dark: #00944A;
-  --accent-soft: rgba(0, 184, 92, 0.12);
-  --accent-border: rgba(0, 184, 92, 0.32);
-  --accent-glow: 0 0 14px rgba(0, 184, 92, 0.25);
-  --accent-glow-soft: 0 8px 24px rgba(0, 184, 92, 0.12);
+  --accent: #E0431F;
+  --accent-dark: #C23312;
+  --accent-soft: rgba(224, 67, 31, 0.11);
+  --accent-border: rgba(224, 67, 31, 0.30);
+  --accent-glow: 0 0 14px rgba(224, 67, 31, 0.25);
+  --accent-glow-soft: 0 8px 24px rgba(224, 67, 31, 0.12);
 
-  --live: #E53232;
-  --live-soft: rgba(229, 50, 50, 0.12);
-  --live-border: rgba(229, 50, 50, 0.28);
-  --warn: #D98A00;
-  --warn-soft: rgba(217, 138, 0, 0.12);
-  --warn-border: rgba(217, 138, 0, 0.26);
-  --info: #1D75E0;
-  --info-soft: rgba(29, 117, 224, 0.12);
-  --loss: #DC3535;
+  --accent-2: #0284C7;
+  --accent-2-soft: rgba(2, 132, 199, 0.11);
+  --accent-2-border: rgba(2, 132, 199, 0.28);
 
-  --text-primary: #0D121D;
-  --text-secondary: #535E72;
-  --text-muted: #7C879B;
+  --live: #E11D48;
+  --live-soft: rgba(225, 29, 72, 0.11);
+  --live-border: rgba(225, 29, 72, 0.28);
+  --warn: #D97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --warn-border: rgba(217, 119, 6, 0.26);
+  --info: #0284C7;
+  --info-soft: rgba(2, 132, 199, 0.12);
+  --loss: #E11D48;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #74839B;
   --text-on-accent: #FFFFFF;
 
-  --border: rgba(13, 18, 29, 0.08);
-  --border-strong: rgba(13, 18, 29, 0.15);
-  --divider: rgba(13, 18, 29, 0.06);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --divider: rgba(15, 23, 42, 0.06);
+  --inset-light: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
-  --shadow-card: 0 6px 20px rgba(13, 18, 29, 0.06);
-  --shadow-elevated: 0 14px 36px rgba(13, 18, 29, 0.14);
+  --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 14px 36px rgba(15, 23, 42, 0.14);
 }

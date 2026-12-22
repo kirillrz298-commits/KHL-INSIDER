@@ -60,6 +60,15 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
           <span class="search-trigger__kbd">⌘K</span>
         </button>
 
+        <div class="arena-banner">
+          <div>
+            <div class="arena-banner__kicker">${liveMatches.length ? `● ${liveMatches.length} LIVE сейчас` : 'Сезон КХЛ 2026/27'}</div>
+            <div class="arena-banner__title">KHL Match Center</div>
+            <div class="arena-banner__sub">${liveMatches.length ? 'Счёт и события обновляются онлайн' : 'Расписание, таблица и живая аналитика'}</div>
+          </div>
+          <button type="button" class="arena-banner__cta" data-nav="matches">Матчи</button>
+        </div>
+
         ${renderDemoBanner(meta.isDemo, { liveCount: liveMatches.length, updatedAt: meta.updatedAt })}
 
         <!-- Главные матчи (строго реальные!) -->
@@ -82,6 +91,28 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
             title: 'Сейчас матчей нет',
             text: 'В указанном диапазоне игр КХЛ не найдено. Проверьте расписание в разделе «Матчи».'
           })}
+        </section>
+
+        <!-- Инструменты (6 карточек) -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title__icon">${icon('zap', 18)}</span>
+              Инструменты
+            </h2>
+            <button type="button" class="section-link" data-nav="tools">Открыть ${icon('chevronRight', 15)}</button>
+          </div>
+
+          <div class="tools-grid">
+            ${HOME_TOOLS.map((tool) => `
+              <button type="button" class="tool-card" data-home-tool="${tool.id}">
+                <span class="tool-card__icon ${tool.tone}">${icon(tool.iconName, 19)}</span>
+                <span class="tool-card__arrow">${icon('chevronRight', 16)}</span>
+                <span class="tool-card__title">${tool.title}</span>
+                <span class="tool-card__desc">${tool.desc}</span>
+              </button>
+            `).join('')}
+          </div>
         </section>
 
         <!-- Избранное -->
@@ -137,28 +168,6 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
               }).join('')}
             </div>
           ` : ''}
-        </section>
-
-        <!-- Инструменты (6 карточек) -->
-        <section class="section">
-          <div class="section-header">
-            <h2 class="section-title">
-              <span class="section-title__icon">${icon('zap', 18)}</span>
-              Инструменты
-            </h2>
-            <button type="button" class="section-link" data-nav="tools">Открыть ${icon('chevronRight', 15)}</button>
-          </div>
-
-          <div class="tools-grid">
-            ${HOME_TOOLS.map((tool) => `
-              <button type="button" class="tool-card" data-home-tool="${tool.id}">
-                <span class="tool-card__icon ${tool.tone}">${icon(tool.iconName, 19)}</span>
-                <span class="tool-card__arrow">${icon('chevronRight', 16)}</span>
-                <span class="tool-card__title">${tool.title}</span>
-                <span class="tool-card__desc">${tool.desc}</span>
-              </button>
-            `).join('')}
-          </div>
         </section>
 
         <!-- Превью таблицы -->

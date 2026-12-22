@@ -1,5 +1,57 @@
 /* Page-Specific Refined Layouts */
 
+/* Home Arena Hero Banner */
+.arena-banner {
+  margin-top: 12px;
+  padding: 15px 15px 14px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(125deg, rgba(255, 90, 54, 0.22) 0%, rgba(20, 24, 36, 0.96) 52%, rgba(56, 189, 248, 0.14) 100%);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-card), var(--inset-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-theme="light"] .arena-banner {
+  background: linear-gradient(125deg, rgba(224, 67, 31, 0.12) 0%, #FFFFFF 55%, rgba(2, 132, 199, 0.10) 100%);
+}
+
+.arena-banner__kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arena-banner__title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+
+.arena-banner__sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.arena-banner__cta {
+  padding: 9px 13px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(255, 90, 54, 0.3);
+  flex-shrink: 0;
+}
+
 /* ---------- HOME PAGE ---------- */
 .favorites-rail {
   display: flex;
@@ -104,17 +156,33 @@
 
 .tool-card {
   position: relative;
-  padding: 14px 13px;
+  padding: 13px 13px 14px;
   border-radius: var(--radius-lg);
-  background: var(--bg-card);
+  background: linear-gradient(155deg, #181D2D 0%, #121622 100%);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 9px;
+  gap: 8px;
   text-align: left;
   overflow: hidden;
+  box-shadow: var(--inset-light);
   transition: transform var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+}
+
+[data-theme="light"] .tool-card {
+  background: linear-gradient(155deg, #ffffff 0%, #f5f7fc 100%);
+}
+
+.tool-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 75%);
+  opacity: 0.55;
 }
 
 .tool-card:hover {
@@ -138,9 +206,9 @@
 }
 
 .tool-card__icon--blue {
-  background: rgba(77, 163, 255, 0.14);
-  border-color: rgba(77, 163, 255, 0.3);
-  color: #4DA3FF;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #38BDF8;
 }
 
 .tool-card__icon--warn {
@@ -215,6 +283,10 @@
   font-weight: 800;
 }
 
+.standings-table td.pts {
+  background: var(--accent-soft);
+}
+
 /* ---------- MATCHES PAGE ---------- */
 .date-strip {
   display: flex;
@@ -276,24 +348,25 @@
 
 /* ---------- MATCH DETAIL PAGE ---------- */
 .match-hero {
-  background: linear-gradient(160deg, #141a2b 0%, #0d1019 100%);
-  border: 1px solid var(--border);
+  background: linear-gradient(150deg, #1E1A2D 0%, #111524 58%, #0E1624 100%);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  padding: 16px 14px;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-elevated), var(--inset-light);
 }
 
 [data-theme="light"] .match-hero {
-  background: linear-gradient(160deg, #ffffff 0%, #edf2f8 100%);
+  background: linear-gradient(150deg, #fff5f2 0%, #edf3fb 100%);
 }
 
 .match-hero--live {
   border-color: var(--live-border);
-  box-shadow: 0 12px 34px rgba(255, 69, 69, 0.14);
+  box-shadow: 0 12px 34px rgba(255, 46, 84, 0.18);
 }
 
 .match-hero__top {
@@ -419,7 +492,8 @@
 
 .event-item--goal {
   border-color: var(--accent-border);
-  background: linear-gradient(90deg, rgba(0, 232, 121, 0.09), var(--bg-secondary) 55%);
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, rgba(255, 90, 54, 0.12), var(--bg-secondary) 55%);
 }
 
 .event-item__time {
@@ -544,6 +618,7 @@
 
 .standings-table tr.playoff-zone td.rank-col {
   color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .standings-table tr.playoff-cutoff td {
@@ -595,16 +670,17 @@
   border-radius: var(--radius-xl);
   overflow: hidden;
   padding: 18px 16px;
-  background: linear-gradient(145deg, #162235 0%, #0d131f 55%, #0b1e16 100%);
+  background: linear-gradient(140deg, #2A1922 0%, #151829 52%, #102030 100%);
   border: 1px solid var(--accent-border);
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 12px;
+  box-shadow: var(--shadow-card), var(--inset-light);
 }
 
 [data-theme="light"] .news-hero {
-  background: linear-gradient(145deg, #eef6f1 0%, #e7eef8 100%);
+  background: linear-gradient(140deg, #fff3ef 0%, #e9f2fc 100%);
 }
 
 .news-hero__title {
@@ -900,24 +976,25 @@
 
 /* ---------- PROFILE PAGE ---------- */
 .profile-hero {
-  background: linear-gradient(155deg, #131c29 0%, #0d111a 100%);
+  background: linear-gradient(145deg, #241926 0%, #13182A 58%, #102030 100%);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-xl);
   padding: 18px 16px;
   display: flex;
   align-items: center;
   gap: 14px;
+  box-shadow: var(--shadow-card), var(--inset-light);
 }
 
 [data-theme="light"] .profile-hero {
-  background: linear-gradient(155deg, #ffffff 0%, #eef7f2 100%);
+  background: linear-gradient(145deg, #fff5f2 0%, #edf4fc 100%);
 }
 
 .profile-avatar {
   width: 60px;
   height: 60px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(0, 232, 121, 0.25), rgba(0, 184, 92, 0.08));
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 90, 54, 0.28), rgba(56, 189, 248, 0.14));
   border: 2px solid var(--accent);
   display: grid;
   place-items: center;
