@@ -1,0 +1,115 @@
+/* KHL IQ Design Tokens — Premium Dark Hockey Analytics */
+
+:root,
+[data-theme="dark"] {
+  /* Core Surfaces */
+  --bg-primary: #08090D;
+  --bg-shell: #08090D;
+  --bg-outer: #040507;
+  --bg-card: #11141F;
+  --bg-card-hover: #151927;
+  --bg-secondary: #191D2A;
+  --bg-tertiary: #202536;
+  --bg-glass: rgba(17, 20, 31, 0.84);
+  --bg-nav: rgba(11, 13, 20, 0.92);
+
+  /* Accents */
+  --accent: #00E879;
+  --accent-dark: #00B85C;
+  --accent-soft: rgba(0, 232, 121, 0.12);
+  --accent-border: rgba(0, 232, 121, 0.28);
+  --accent-glow: 0 0 18px rgba(0, 232, 121, 0.35);
+  --accent-glow-soft: 0 8px 28px rgba(0, 232, 121, 0.14);
+
+  /* Semantic Status Colors */
+  --live: #FF4545;
+  --live-soft: rgba(255, 69, 69, 0.14);
+  --live-border: rgba(255, 69, 69, 0.35);
+  --warn: #FFB020;
+  --warn-soft: rgba(255, 176, 32, 0.14);
+  --warn-border: rgba(255, 176, 32, 0.32);
+  --info: #4DA3FF;
+  --info-soft: rgba(77, 163, 255, 0.14);
+  --loss: #FF5C5C;
+
+  /* Typography */
+  --text-primary: #FFFFFF;
+  --text-secondary: #9299A8;
+  --text-muted: #646B7A;
+  --text-on-accent: #05160D;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.065);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --divider: rgba(255, 255, 255, 0.05);
+
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Unbounded', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --app-max-width: 480px;
+  --header-height: 60px;
+  --nav-height: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-normal: 260ms;
+}
+
+/* Optional Light Ice Theme (switched from Profile) */
+[data-theme="light"] {
+  --bg-primary: #F2F5F9;
+  --bg-shell: #F2F5F9;
+  --bg-outer: #E2E7EF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F7F9FC;
+  --bg-secondary: #EAEFF6;
+  --bg-tertiary: #DFE6F0;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-nav: rgba(255, 255, 255, 0.94);
+
+  --accent: #00B85C;
+  --accent-dark: #00944A;
+  --accent-soft: rgba(0, 184, 92, 0.12);
+  --accent-border: rgba(0, 184, 92, 0.32);
+  --accent-glow: 0 0 14px rgba(0, 184, 92, 0.25);
+  --accent-glow-soft: 0 8px 24px rgba(0, 184, 92, 0.12);
+
+  --live: #E53232;
+  --live-soft: rgba(229, 50, 50, 0.12);
+  --live-border: rgba(229, 50, 50, 0.28);
+  --warn: #D98A00;
+  --warn-soft: rgba(217, 138, 0, 0.12);
+  --warn-border: rgba(217, 138, 0, 0.26);
+  --info: #1D75E0;
+  --info-soft: rgba(29, 117, 224, 0.12);
+  --loss: #DC3535;
+
+  --text-primary: #0D121D;
+  --text-secondary: #535E72;
+  --text-muted: #7C879B;
+  --text-on-accent: #FFFFFF;
+
+  --border: rgba(13, 18, 29, 0.08);
+  --border-strong: rgba(13, 18, 29, 0.15);
+  --divider: rgba(13, 18, 29, 0.06);
+
+  --shadow-card: 0 6px 20px rgba(13, 18, 29, 0.06);
+  --shadow-elevated: 0 14px 36px rgba(13, 18, 29, 0.14);
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>KHL IQ — Хоккейная аналитика КХЛ</title>
+  <meta name="description" content="KHL IQ — Telegram Mini App для аналитики, расписания, результатов, статистики игроков и турнирных таблиц Континентальной хоккейной лиги." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/pages.css" />
+  <!-- Telegram WebApp SDK (graceful fallback if opened outside Telegram) -->
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--side" aria-hidden="true"></div>
+
+    <header id="app-header" class="app-header"></header>
+
+    <main id="app-main" class="app-main" role="main" aria-live="polite">
+      <div class="boot-loader">
+        <div class="boot-logo">KHL<span>IQ</span></div>
+        <div class="boot-spinner"></div>
+        <p>Загрузка хоккейной аналитики...</p>
+      </div>
+    </main>
+
+    <nav id="app-nav" class="bottom-nav" aria-label="Основная навигация"></nav>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // Optional runtime config override (can be injected by server or hosting)
+    window.KHL_IQ_CONFIG = window.KHL_IQ_CONFIG || {
+      apiBaseUrl: '',
+      forceDemo: false,
+      appVersion: '1.0.0'
+    };
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
