@@ -1,6 +1,9 @@
 """
-KHL IQ — Асинхронный веб-сервер + реальный API-шлюз + SSE-поток онлайн-обновлений.
-Отдаёт Telegram Mini App (index.html, src/, styles/) и живые данные КХЛ без фальша.
+NHL IQ — Асинхронный веб-сервер + многоисточниковый API-шлюз НХЛ + SSE-поток онлайн-обновлений.
+Источники:
+  • Официальный NHL Web API (https://api-web.nhle.com/v1)
+  • ESPN Public NHL API (новости + резервный live scoreboard)
+  • CBS Sports, Sportsnet, Championat, Sports.ru RSS
 """
 
 from __future__ import annotations
@@ -15,9 +18,9 @@ from typing import Optional
 
 from aiohttp import web
 
-from server.khl_live import KhlLiveClient, MSK
+from server.nhl_live import MSK, NhlLiveClient
 
-logger = logging.getLogger("khl_iq.server")
+logger = logging.getLogger("nhl_iq.server")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -46,10 +49,10 @@ def json_ok(data, status: int = 200) -> web.Response:
     )
 
 
-def create_app(khl_client: Optional[KhlLiveClient] = None) -> web.Application:
+def create_app(nhl_client: Optional[NhlLiveClient] = None) -> web.Application:
     app = web.Application(middlewares=[cors_and_cache_mw])
-    client = khl_client or KhlLiveClient()
-    app["khl"] = client
+    client = nhl_client or NhlLiveClient()
+    app["nhl"] = client
     app["sse_clients"] = set()
     app["live_snapshot"] = {
         "live": [],
@@ -60,20 +63,20 @@ def create_app(khl_client: Optional[KhlLiveClient] = None) -> web.Application:
     async def on_startup(_app: web.Application):
         try:
             info = await client.bootstrap()
-            logger.info("Подключено к живому API КХЛ: %s", info)
+            logger.info("Подключено к живым источникам НХЛ: %s", info)
         except Exception as exc:
-            logger.warning("Не удалось выполнить первичный bootstrap КХЛ API: %s", exc)
+            logger.warning("Первичный bootstrap НХЛ API завершился с ошибкой: %s", exc)
         _app["poller_task"] = asyncio.create_task(_live_broadcaster(_app))
 
     async def on_cleanup(_app: web.Application):
         task = _app.get("poller_task")
         if task:
             task.cancel()
-        if khl_client is None:
+        if nhl_client is None:
             await client.close()
 
     async def _live_broadcaster(_app: web.Application):
-        """Фоновый опрос реальных LIVE-матчей КХЛ и push через SSE."""
+        """Фоновый опрос реальных LIVE-матчей НХЛ и push через SSE."""
         while True:
             try:
                 live_matches = await client.get_live_matches()
@@ -82,7 +85,7 @@ def create_app(khl_client: Optional[KhlLiveClient] = None) -> web.Application:
                     "live": live_matches,
                     "liveCount": len(live_matches),
                     "updatedAt": now_str,
-                    "source": "khl.api.webcaster.pro",
+                    "source": "NHL.com + ESPN",
                 }
                 _app["live_snapshot"] = payload
 
@@ -96,30 +99,29 @@ def create_app(khl_client: Optional[KhlLiveClient] = None) -> web.Application:
                 for q in dead:
                     _app["sse_clients"].discard(q)
 
-                await asyncio.sleep(10 if live_matches else 30)
+                await asyncio.sleep(8 if live_matches else 25)
             except asyncio.CancelledError:
                 break
             except Exception as exc:
-                logger.warning("Ошибка фонового опроса LIVE КХЛ: %s", exc)
+                logger.warning("Ошибка фонового опроса LIVE НХЛ: %s", exc)
                 await asyncio.sleep(20)
 
     async def api_health(_request: web.Request) -> web.Response:
         snap = app["live_snapshot"]
         return json_ok({
             "ok": True,
-            "service": "KHL IQ Live Server",
+            "service": "NHL IQ Live Server",
+            "league": "NHL",
             "mode": "live",
-            "source": "https://khl.api.webcaster.pro/api/khl_mobile",
-            "season": client._current_season,
-            "stageId": client._current_stage_id,
+            "sources": client._active_sources or ["NHL.com API", "ESPN", "CBS Sports", "Sportsnet", "Championat", "Sports.ru"],
+            "season": client._current_season_label,
             "liveCount": snap["liveCount"],
             "updatedAt": snap["updatedAt"],
         })
 
     async def api_teams(_request: web.Request) -> web.Response:
         try:
-            teams = await client.get_teams()
-            return json_ok(teams)
+            return json_ok(await client.get_teams())
         except Exception as exc:
             return json_ok({"error": str(exc)}, status=502)
 
@@ -156,30 +158,27 @@ def create_app(khl_client: Optional[KhlLiveClient] = None) -> web.Application:
             return json_ok({"error": str(exc)}, status=502)
 
     async def api_standings(request: web.Request) -> web.Response:
-        season = request.query.get("season", "2026-2027")
+        season = request.query.get("season", "")
         try:
-            data = await client.get_standings(season)
-            return json_ok(data)
+            return json_ok(await client.get_standings(season))
         except Exception as exc:
             return json_ok({"error": str(exc)}, status=502)
 
     async def api_players(_request: web.Request) -> web.Response:
         try:
-            data = await client.get_players()
-            return json_ok(data)
+            return json_ok(await client.get_players())
         except Exception as exc:
             return json_ok({"error": str(exc)}, status=502)
 
     async def api_news(_request: web.Request) -> web.Response:
         try:
-            data = await client.get_news()
-            return json_ok(data)
+            return json_ok(await client.get_news())
         except Exception as exc:
             return json_ok({"error": str(exc)}, status=502)
 
     async def api_team_detail(request: web.Request) -> web.Response:
         team_id = request.match_info["id"]
-        season = request.query.get("season", "2026-2027")
+        season = request.query.get("season", "")
         try:
             data = await client.get_team_detail(team_id, season)
             if not data:
@@ -194,8 +193,7 @@ def create_app(khl_client: Optional[KhlLiveClient] = None) -> web.Application:
         if not team_a or not team_b:
             return json_ok({"error": "Укажите teamA и teamB"}, status=400)
         try:
-            data = await client.get_h2h(team_a, team_b)
-            return json_ok(data)
+            return json_ok(await client.get_h2h(team_a, team_b))
         except Exception as exc:
             return json_ok({"error": str(exc)}, status=502)
 
@@ -258,7 +256,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(levelname)s %(name)s: %(message)s")
     port = int(os.environ.get("PORT", "8080"))
     host = os.environ.get("HOST", "0.0.0.0")
-    logger.info("KHL IQ Live Server запускается на http://127.0.0.1:%s", port)
+    logger.info("NHL IQ Live Server запускается на http://127.0.0.1:%s", port)
     web.run_app(create_app(), host=host, port=port)
 
 

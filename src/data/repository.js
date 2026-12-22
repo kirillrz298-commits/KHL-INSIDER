@@ -1,4 +1,4 @@
-// Unified Data Repository — LIVE KHL API by default (no fake matches!)
+// Unified Data Repository — LIVE multi-source NHL API by default (no fake matches!)
 // Demo mode is ONLY used if explicitly selected by the user in Profile -> Источник данных.
 
 import { getDemoSnapshot, getDemoTeamDetail, getDemoH2H } from './demoData.js';
@@ -60,7 +60,7 @@ class DataRepository {
     this.lastMetaTime = t;
     return {
       isDemo: demo,
-      sourceLabel: demo ? 'ДЕМО-РЕЖИМ • Тестовые данные' : 'Официальные данные КХЛ • онлайн',
+      sourceLabel: demo ? 'ДЕМО-РЕЖИМ • Тестовые данные' : 'NHL.com • ESPN • CBS • Sportsnet • онлайн',
       updatedAt: t
     };
   }

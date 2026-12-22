@@ -1,11 +1,11 @@
-// Official KHL PNG club logo with crisp geometric SVG shield fallback
+// Official NHL SVG club logo with crisp geometric SVG shield fallback
 
 export function teamCrest(team, size = 36) {
   if (!team) {
     return `<span class="team-crest" style="width:${size}px;height:${size}px;border-radius:10px;background:#191D2A;font-size:10px;font-weight:800;">?</span>`;
   }
 
-  const name = team.name || 'KHL';
+  const name = team.name || 'NHL';
   if (team.logoUrl) {
     const pad = size >= 40 ? 2 : 1;
     return `<span class="team-crest" style="width:${size}px;height:${size}px;padding:${pad}px;" title="${name}">
@@ -19,7 +19,7 @@ export function teamCrest(team, size = 36) {
 
   const c1 = team.colors?.[0] || '#1E293B';
   const c2 = team.colors?.[1] || '#FF5A36';
-  const abbr = (team.abbr || name.slice(0, 3) || 'KHL').toUpperCase();
+  const abbr = (team.abbr || name.slice(0, 3) || 'NHL').toUpperCase();
   const fontSize = abbr.length >= 4 ? 12 : abbr.length === 3 ? 13.5 : 16;
   const uid = `cr_${String(team.id).replace(/[^a-zA-Z0-9]/g, '')}_${size}`;
 

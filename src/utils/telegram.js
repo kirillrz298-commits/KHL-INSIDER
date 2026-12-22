@@ -18,7 +18,7 @@ export function initTelegramApp(theme = 'dark') {
     }
     applyTelegramChrome(theme);
   } catch (err) {
-    console.warn('[KHL IQ] Telegram init skipped:', err);
+    console.warn('[NHL IQ] Telegram init skipped:', err);
   }
 }
 
@@ -56,7 +56,7 @@ export function getTelegramUser() {
   return {
     id: 0,
     name: 'Алексей Морозов',
-    username: '@khl_iq_demo',
+    username: '@nhl_iq_demo',
     photoUrl: '',
     initials: 'АМ',
     isPremium: true,

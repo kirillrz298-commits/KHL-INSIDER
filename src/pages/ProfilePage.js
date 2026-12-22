@@ -35,7 +35,7 @@ export function renderProfilePage(container) {
           <div class="profile-handle">${escapeHtml(user.username)}</div>
           <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
             <span class="tag tag--accent">${user.isTelegram ? 'Telegram Mini App' : 'Веб-версия'}</span>
-            <span class="tag ${isDemo ? '' : 'tag--info'}">${isDemo ? 'Демо-режим' : 'Онлайн API КХЛ'}</span>
+            <span class="tag ${isDemo ? '' : 'tag--info'}">${isDemo ? 'Демо-режим' : 'Онлайн API НХЛ'}</span>
           </div>
         </div>
       </div>
@@ -113,7 +113,7 @@ export function renderProfilePage(container) {
           <div class="settings-row">
             <div class="settings-row__info">
               <span class="settings-row__icon">${icon('newspaper', 16)}</span>
-              <div><div class="settings-row__title">Вечерний дайджест КХЛ</div><div class="settings-row__desc">Главные итоги игрового дня</div></div>
+              <div><div class="settings-row__title">Вечерний дайджест НХЛ</div><div class="settings-row__desc">Главные итоги игрового дня</div></div>
             </div>
             ${switchBtn('notif.newsDigest', n.newsDigest, 'Вечерний дайджест')}
           </div>
@@ -162,18 +162,18 @@ export function renderProfilePage(container) {
         <h2 class="section-title" style="font-size:15px;margin-bottom:8px;">${icon('database', 16)} Источник данных</h2>
         <div class="card stack-sm">
           <div class="segmented">
-            <button type="button" class="segmented__btn ${api.mode === 'api' ? 'is-active' : ''}" data-api-mode="api">Реальный API КХЛ</button>
+            <button type="button" class="segmented__btn ${api.mode === 'api' ? 'is-active' : ''}" data-api-mode="api">Реальный API НХЛ</button>
             <button type="button" class="segmented__btn ${api.mode === 'demo' ? 'is-active' : ''}" data-api-mode="demo">Демо-режим</button>
           </div>
 
           <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.4;">
-            По умолчанию приложение работает напрямую через сервер <b>KHL IQ Live</b> (источник: <code>khl.api.webcaster.pro</code>) без фальшивых матчей.
+            Приложение собирает живые данные напрямую из <b>NHL.com API</b>, <b>ESPN</b>, <b>CBS Sports</b>, <b>Sportsnet</b>, <b>Championat</b> и <b>Sports.ru</b>.
             ${state.streamConnected ? ' 🟢 SSE-поток подключён.' : ''}
             ${state.lastSyncAt ? ` Последняя синхр.: <b>${state.lastSyncAt} МСК</b>.` : ''}
           </p>
 
           <label style="font-size:11.5px;font-weight:600;color:var(--text-secondary);">URL сервера API</label>
-          <input id="api-url-input" class="input-field" type="url" placeholder="https://your-khl-iq.example.com" value="${escapeHtml(api.baseUrl || '')}" />
+          <input id="api-url-input" class="input-field" type="url" placeholder="https://khl-insider.onrender.com" value="${escapeHtml(api.baseUrl || '')}" />
 
           <div class="grid-2" style="margin-top:4px;">
             <button type="button" class="btn btn--primary btn--sm" id="api-save-btn">Сохранить</button>
@@ -183,8 +183,8 @@ export function renderProfilePage(container) {
       </section>
 
       <div class="card" style="text-align:center;color:var(--text-muted);font-size:11.5px;">
-        <b style="color:var(--text-primary);font-family:var(--font-display);">KHL <span style="color:var(--accent);">IQ</span></b> • версия ${APP_VERSION}
-        <div style="margin-top:4px;">Telegram Bot & Mini App • Реальные данные КХЛ</div>
+        <b style="color:var(--text-primary);font-family:var(--font-display);">NHL <span style="color:var(--accent);">IQ</span></b> • версия ${APP_VERSION}
+        <div style="margin-top:4px;">Telegram Bot & Mini App • NHL.com • ESPN • CBS • Sportsnet • Championat • Sports.ru</div>
       </div>
     </div>
   `;
@@ -222,7 +222,7 @@ export function renderProfilePage(container) {
       const mode = btn.dataset.apiMode;
       const baseUrl = container.querySelector('#api-url-input')?.value.trim() || window.location.origin;
       updateApiConfig({ mode, baseUrl });
-      showToast(mode === 'demo' ? 'Включён демо-режим' : 'Включён реальный API КХЛ', 'success');
+      showToast(mode === 'demo' ? 'Включён демо-режим' : 'Включён реальный API НХЛ', 'success');
       renderProfilePage(container);
     });
   });

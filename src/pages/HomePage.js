@@ -14,8 +14,8 @@ const HOME_TOOLS = [
   { id: 'insights', title: 'Аналитика матчей', desc: 'Сравнение позиций и темпа игр', iconName: 'sparkles', tone: 'tool-card__icon--blue' },
   { id: 'compare', title: 'Сравнение команд', desc: 'Радар-график и дуэль метрик', iconName: 'gitCompare', tone: 'tool-card__icon--violet' },
   { id: 'players', title: 'Лидеры сезона', desc: 'Бомбардиры, снайперы и вратари', iconName: 'users', tone: 'tool-card__icon--warn' },
-  { id: 'h2h', title: 'История встреч', desc: 'Очные матчи клубов КХЛ', iconName: 'history', tone: 'tool-card__icon--live' },
-  { id: 'standings', title: 'Турнирная таблица', desc: 'Западная и Восточная конференции', iconName: 'trophy', tone: '' }
+  { id: 'h2h', title: 'История встреч', desc: 'Очные матчи клубов НХЛ', iconName: 'history', tone: 'tool-card__icon--live' },
+  { id: 'standings', title: 'Турнирная таблица', desc: 'Восточная и Западная конференции', iconName: 'trophy', tone: '' }
 ];
 
 export async function renderHomePage(container, _params = {}, opts = {}) {
@@ -25,7 +25,7 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
         <button type="button" class="search-trigger" data-action="open-search">
           ${icon('search', 17)}
           <span class="search-trigger__hint">Поиск матчей, команд, игроков и новостей</span>
-          <span class="search-trigger__kbd">КХЛ</span>
+          <span class="search-trigger__kbd">НХЛ</span>
         </button>
         ${renderSkeletonCards(1, 168)}
         <div style="margin-top:14px;">${renderSkeletonCards(2, 82)}</div>
@@ -49,7 +49,7 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
       (m) => favMatchIds.includes(String(m.id)) || favTeamIds.includes(String(m.homeId)) || favTeamIds.includes(String(m.awayId))
     ).slice(0, 4);
 
-    const westTop = (data.standings?.west || []).slice(0, 4);
+    const westTop = (data.standings?.east || data.standings?.west || []).slice(0, 4);
     const latestNews = (data.news || []).slice(0, 2);
 
     container.innerHTML = `
@@ -62,9 +62,9 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
 
         <div class="arena-banner">
           <div>
-            <div class="arena-banner__kicker">${liveMatches.length ? `● ${liveMatches.length} LIVE сейчас` : 'Сезон КХЛ 2026/27'}</div>
-            <div class="arena-banner__title">KHL Match Center</div>
-            <div class="arena-banner__sub">${liveMatches.length ? 'Счёт и события обновляются онлайн' : 'Расписание, таблица и живая аналитика'}</div>
+            <div class="arena-banner__kicker">${liveMatches.length ? `● ${liveMatches.length} LIVE сейчас` : 'Сезон НХЛ 2026/27'}</div>
+            <div class="arena-banner__title">NHL Match Center</div>
+            <div class="arena-banner__sub">${liveMatches.length ? 'Счёт и события обновляются онлайн' : 'NHL.com • ESPN • CBS • Sportsnet'}</div>
           </div>
           <button type="button" class="arena-banner__cta" data-nav="matches">Матчи</button>
         </div>
@@ -89,7 +89,7 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
           ` : renderEmptyState({
             iconName: 'calendar',
             title: 'Сейчас матчей нет',
-            text: 'В указанном диапазоне игр КХЛ не найдено. Проверьте расписание в разделе «Матчи».'
+            text: 'В указанном диапазоне игр НХЛ не найдено. Проверьте расписание в разделе «Матчи».'
           })}
         </section>
 
@@ -175,7 +175,7 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
           <div class="section-header">
             <h2 class="section-title">
               <span class="section-title__icon">${icon('trophy', 18)}</span>
-              Запад • Топ-4
+              Восток • Топ-4
             </h2>
             <button type="button" class="section-link" data-nav="standings">Таблица ${icon('chevronRight', 15)}</button>
           </div>
@@ -219,7 +219,7 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
             <div class="section-header">
               <h2 class="section-title">
                 <span class="section-title__icon">${icon('newspaper', 18)}</span>
-                Свежие новости КХЛ
+                Свежие новости НХЛ
               </h2>
               <button type="button" class="section-link" data-nav="news">Все ${icon('chevronRight', 15)}</button>
             </div>
@@ -228,7 +228,7 @@ export async function renderHomePage(container, _params = {}, opts = {}) {
                 <article class="news-card card--interactive" data-open-news="${n.id}" role="button" tabindex="0">
                   <div class="news-card__meta">
                     <span class="tag tag--accent">${escapeHtml(n.categoryLabel)}</span>
-                    <span>${formatRuDate(n.date)} ${n.time ? `• ${n.time}` : ''}</span>
+                    <span>${n.source ? `<b>${escapeHtml(n.source)}</b> • ` : ''}${formatRuDate(n.date)} ${n.time ? `• ${n.time}` : ''}</span>
                   </div>
                   <div class="news-card__title">${escapeHtml(n.title)}</div>
                 </article>

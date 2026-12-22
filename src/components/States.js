@@ -33,8 +33,8 @@ export function renderDemoBanner(isDemo, { liveCount = 0, updatedAt = '' } = {})
     <div class="demo-banner" style="background:var(--accent-soft);border-color:var(--accent-border);" role="status">
       <span class="demo-banner__icon" style="color:var(--accent);">${icon('activity', 15)}</span>
       <div class="demo-banner__body">
-        <strong style="color:var(--accent);">Реальные данные КХЛ.</strong>
-        <span> Сейчас LIVE-матчей нет${escapeHtml(timeTxt)}.</span>
+        <strong style="color:var(--accent);">Живые данные НХЛ.</strong>
+        <span> NHL.com + ESPN • сейчас LIVE-матчей нет${escapeHtml(timeTxt)}.</span>
       </div>
     </div>
   `;

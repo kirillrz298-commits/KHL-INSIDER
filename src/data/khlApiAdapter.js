@@ -1,4 +1,4 @@
-// Live REST API Adapter connecting to KHL IQ server (/api/*)
+// Live REST API Adapter connecting to NHL IQ server (/api/*)
 
 const cache = new Map();
 
@@ -44,9 +44,9 @@ export class KhlApiAdapter {
       return data;
     } catch (err) {
       if (err.name === 'AbortError') {
-        throw new Error('Превышено время ожидания ответа от сервера КХЛ.');
+        throw new Error('Превышено время ожидания ответа от сервера НХЛ.');
       }
-      throw new Error(err.message || 'Не удалось получить актуальные данные КХЛ.');
+      throw new Error(err.message || 'Не удалось получить актуальные данные НХЛ.');
     } finally {
       clearTimeout(timer);
     }

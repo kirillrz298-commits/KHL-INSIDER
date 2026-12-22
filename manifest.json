@@ -1,7 +1,7 @@
 {
-  "name": "KHL IQ — Хоккейная аналитика",
-  "short_name": "KHL IQ",
-  "description": "Telegram Mini App с аналитикой, матчами, таблицами и новостями КХЛ",
+  "name": "NHL IQ — Хоккейная аналитика НХЛ",
+  "short_name": "NHL IQ",
+  "description": "Telegram Mini App с живой аналитикой, матчами, таблицами и новостями НХЛ",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0B0D14",

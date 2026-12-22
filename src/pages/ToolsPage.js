@@ -208,7 +208,7 @@ export async function renderToolsPage(container, params = {}) {
             </div>
 
             <select id="player-team-filter" class="select-field" style="height:36px;font-size:12.5px;">
-              <option value="all" ${ts.playerTeam === 'all' ? 'selected' : ''}>Все клубы КХЛ</option>
+              <option value="all" ${ts.playerTeam === 'all' ? 'selected' : ''}>Все клубы НХЛ</option>
               ${allRows.map((r) => { const t = teamInfo(r.teamId); return `<option value="${t.id}" ${String(ts.playerTeam) === String(t.id) ? 'selected' : ''}>${t.name}</option>`; }).join('')}
             </select>
 
@@ -251,7 +251,7 @@ export async function renderToolsPage(container, params = {}) {
                     </div>
                   </div>
                 `;
-              }).join('') : renderEmptyState({ iconName: 'users', title: 'Игроки не найдены', text: 'Выберите «Все клубы КХЛ», чтобы увидеть всех лидеров лиги.' })}
+              }).join('') : renderEmptyState({ iconName: 'users', title: 'Игроки не найдены', text: 'Выберите «Все клубы НХЛ», чтобы увидеть всех лидеров лиги.' })}
             </div>
           </div>
         `;

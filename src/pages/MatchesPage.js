@@ -39,7 +39,7 @@ export async function renderMatchesPage(container, _params = {}, opts = {}) {
     container.innerHTML = `
       <div class="page-enter">
         <div class="section-header" style="margin-bottom:10px;">
-          <h1 class="section-title" style="font-size:19px;">Матчи КХЛ</h1>
+          <h1 class="section-title" style="font-size:19px;">Матчи НХЛ</h1>
           <span class="tag">${filtered.length} ${pluralize(filtered.length, 'матч', 'матча', 'матчей')}</span>
         </div>
 
@@ -72,7 +72,7 @@ export async function renderMatchesPage(container, _params = {}, opts = {}) {
 
         <div style="margin-bottom:12px;">
           <select id="matches-team-filter" class="select-field" aria-label="Фильтр по команде">
-            <option value="all" ${f.teamId === 'all' ? 'selected' : ''}>Все команды КХЛ</option>
+            <option value="all" ${f.teamId === 'all' ? 'selected' : ''}>Все команды НХЛ</option>
             ${TEAMS.map((t) => `<option value="${t.id}" ${String(f.teamId) === String(t.id) ? 'selected' : ''}>${t.name}${t.city ? ` (${t.city})` : ''}</option>`).join('')}
           </select>
         </div>

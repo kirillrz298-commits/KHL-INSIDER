@@ -83,7 +83,7 @@ export function renderMatchRowCard(match) {
       <div class="mr-top">
         <div class="mr-league">
           ${statusBadgeHtml(match.status)}
-          <span class="truncate">${match.venue || 'КХЛ'}</span>
+          <span class="truncate">${match.venue || 'НХЛ'}</span>
         </div>
         <div class="mini-action-group">
           <button type="button" class="mini-action ${alertOn ? 'is-alert' : ''}" data-toggle-alert-match="${match.id}" aria-label="Уведомление о матче">

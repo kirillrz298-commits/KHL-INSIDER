@@ -8,8 +8,8 @@ import { state } from '../state/store.js';
 
 const CATEGORIES = [
   { id: 'all', label: 'Все' },
-  { id: 'khl', label: 'Новости КХЛ' },
-  { id: 'transfers', label: 'Трансферы' },
+  { id: 'nhl', label: 'Новости НХЛ' },
+  { id: 'transfers', label: 'Обмены и контракты' },
   { id: 'injuries', label: 'Травмы' },
   { id: 'interviews', label: 'Интервью' },
   { id: 'reviews', label: 'Обзоры' }
@@ -30,7 +30,7 @@ export async function renderNewsPage(container) {
       container.innerHTML = `
         <div class="page-enter">
           <div class="row-between" style="margin-bottom:10px;">
-            <h1 class="section-title" style="font-size:19px;">Новости КХЛ</h1>
+            <h1 class="section-title" style="font-size:19px;">Новости НХЛ</h1>
             <span class="tag">${filtered.length} мат.</span>
           </div>
 
@@ -48,7 +48,7 @@ export async function renderNewsPage(container) {
                 ${hero.image ? `<img src="${hero.image}" alt="" style="width:100%;height:145px;object-fit:cover;border-radius:14px;margin-bottom:4px;" onerror="this.style.display='none';" />` : ''}
                 <div class="row-between">
                   <span class="tag tag--accent">${escapeHtml(hero.categoryLabel)}</span>
-                  <span style="font-size:11px;color:var(--text-secondary);">${formatRuDate(hero.date)} • ${hero.readMin || 2} мин</span>
+                  <span style="font-size:11px;color:var(--text-secondary);">${hero.source ? `<b>${escapeHtml(hero.source)}</b> • ` : ''}${formatRuDate(hero.date)} • ${hero.readMin || 2} мин</span>
                 </div>
                 <h2 class="news-hero__title">${escapeHtml(hero.title)}</h2>
                 <p class="news-hero__excerpt">${escapeHtml(hero.excerpt)}</p>
@@ -60,7 +60,7 @@ export async function renderNewsPage(container) {
                   <article class="news-card card--interactive" data-open-news="${n.id}" role="button" tabindex="0">
                     <div class="news-card__meta">
                       <span class="tag">${escapeHtml(n.categoryLabel)}</span>
-                      <span>${formatRuDate(n.date)} ${n.time ? `• ${n.time}` : ''}</span>
+                      <span>${n.source ? `<b>${escapeHtml(n.source)}</b> • ` : ''}${formatRuDate(n.date)} ${n.time ? `• ${n.time}` : ''}</span>
                     </div>
                     <h3 class="news-card__title">${escapeHtml(n.title)}</h3>
                     <p class="news-card__excerpt">${escapeHtml(n.excerpt)}</p>

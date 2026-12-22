@@ -139,7 +139,7 @@ export async function renderTeamDetailPage(container, params = {}) {
       });
 
       container.querySelector('#team-compare-btn')?.addEventListener('click', () => {
-        navigate('tools', { tab: 'compare', compareA: team.id, compareB: String(team.id) === '29' ? '26' : '29' });
+        navigate('tools', { tab: 'compare', compareA: team.id, compareB: String(team.id) === 'WSH' ? 'PIT' : 'WSH' });
       });
 
       container.querySelectorAll('[data-refresh-team]').forEach((btn) => {

@@ -28,8 +28,8 @@ export async function renderStandingsPage(container) {
         </div>
 
         <div class="segmented" style="margin-bottom:10px;">
-          <button type="button" class="segmented__btn ${conf === 'west' ? 'is-active' : ''}" data-conf="west">Западная конференция</button>
           <button type="button" class="segmented__btn ${conf === 'east' ? 'is-active' : ''}" data-conf="east">Восточная конференция</button>
+          <button type="button" class="segmented__btn ${conf === 'west' ? 'is-active' : ''}" data-conf="west">Западная конференция</button>
         </div>
 
         ${renderDemoBanner(meta.isDemo, { liveCount: state.liveCount, updatedAt: data.updatedAt || meta.updatedAt })}
@@ -46,6 +46,7 @@ export async function renderStandingsPage(container) {
                   <th class="num">П</th>
                   <th class="num">Шайбы</th>
                   <th class="num">РШ</th>
+                  <th class="num">L10</th>
                   <th class="num">О</th>
                 </tr>
               </thead>
@@ -66,6 +67,7 @@ export async function renderStandingsPage(container) {
                       <td class="num">${r.losses}</td>
                       <td class="num">${r.gf}:${r.ga}</td>
                       <td class="num">${goalDiffText(r.gf, r.ga)}</td>
+                      <td class="num" style="color:var(--text-muted);font-size:11px;">${r.l10 || '—'}</td>
                       <td class="num pts">${r.points}</td>
                     </tr>
                   `;
@@ -74,8 +76,8 @@ export async function renderStandingsPage(container) {
             </table>
           </div>
           <div class="standings-legend">
-            <span><b style="color:var(--accent);">1–8 места</b> — зона плей-офф Кубка Гагарина</span>
-            <span>Нажмите на клуб для профиля</span>
+            <span><b style="color:var(--accent);">1–8 места</b> — зона плей-офф Кубка Стэнли</span>
+            <span>NHL.com • нажмите на клуб</span>
           </div>
         </div>
       </div>

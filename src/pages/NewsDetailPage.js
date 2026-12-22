@@ -37,7 +37,10 @@ export async function renderNewsDetailPage(container, params = {}) {
           ` : ''}
 
           <div class="row-between">
-            <span class="tag tag--accent">${escapeHtml(article.categoryLabel)}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag tag--accent">${escapeHtml(article.categoryLabel)}</span>
+              ${article.source ? `<span class="tag tag--info">${escapeHtml(article.source)}</span>` : ''}
+            </div>
             <span style="font-size:11.5px;color:var(--text-secondary);">${article.readMin || 2} мин чтения</span>
           </div>
 
@@ -57,6 +60,12 @@ export async function renderNewsDetailPage(container, params = {}) {
           <div class="article-body">
             ${(article.body || [article.excerpt]).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
           </div>
+
+          ${article.externalUrl ? `
+            <a class="btn btn--primary btn--sm btn--full" href="${escapeHtml(article.externalUrl)}" target="_blank" rel="noopener noreferrer">
+              Читать полностью на ${escapeHtml(article.source || 'источнике')} ${icon('arrowRight', 14)}
+            </a>
+          ` : ''}
 
           ${related.length ? `
             <div style="padding-top:12px;border-top:1px solid var(--divider);">

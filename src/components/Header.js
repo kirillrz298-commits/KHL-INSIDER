@@ -23,9 +23,9 @@ export function renderHeader(state) {
       <div class="header-page-title">${SUBPAGE_TITLES[state.route.name]}</div>
     `
     : `
-      <button type="button" class="brand-mark" data-nav="home" aria-label="KHL IQ — На главную">
+      <button type="button" class="brand-mark" data-nav="home" aria-label="NHL IQ — На главную">
         <span class="brand-icon">${brandLogoSvg(20)}</span>
-        <span class="brand-title">KHL<span>IQ</span></span>
+        <span class="brand-title">NHL<span>IQ</span></span>
       </button>
     `;
 
@@ -33,9 +33,9 @@ export function renderHeader(state) {
   if (isDemo) {
     modePill = `<button type="button" class="demo-pill" data-nav="profile" title="Включён демонстрационный режим"><span class="pill-dot"></span>ДЕМО</button>`;
   } else if (state.liveCount > 0) {
-    modePill = `<button type="button" class="status-badge status-badge--live" data-nav="matches" title="Идут реальные матчи КХЛ">LIVE ${state.liveCount}</button>`;
+    modePill = `<button type="button" class="status-badge status-badge--live" data-nav="matches" title="Идут реальные матчи НХЛ">LIVE ${state.liveCount}</button>`;
   } else {
-    modePill = `<button type="button" class="api-pill" data-nav="profile" title="Реальные данные КХЛ • сейчас LIVE-матчей нет"><span class="pill-dot"></span>ОНЛАЙН</button>`;
+    modePill = `<button type="button" class="api-pill" data-nav="profile" title="Реальные данные НХЛ • сейчас LIVE-матчей нет"><span class="pill-dot"></span>ОНЛАЙН</button>`;
   }
 
   const avatarInner = state.user.photoUrl

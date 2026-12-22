@@ -8,12 +8,12 @@ import { repository } from '../data/repository.js';
 const listeners = new Set();
 
 const initialFavorites = readStorage(STORAGE_KEYS.FAVORITES, {
-  teams: ['26', '16', '29'], // Локомотив, ЦСКА, СКА (official KHL IDs)
+  teams: ['WSH', 'EDM', 'NYR'], // Вашингтон, Эдмонтон, Рейнджерс (официальные коды НХЛ)
   matches: []
 });
 
 const initialAlerts = readStorage(STORAGE_KEYS.ALERTS, {
-  teams: ['26'],
+  teams: ['WSH'],
   matches: []
 });
 
@@ -52,7 +52,7 @@ export const state = {
     teamId: 'all'
   },
   standingsFilter: {
-    conference: 'west',
+    conference: 'east',
     season: '2026-2027'
   },
   newsFilter: {
@@ -60,10 +60,10 @@ export const state = {
   },
   toolsState: {
     tab: 'avg',
-    compareA: '26',
-    compareB: '29',
-    h2hA: '16',
-    h2hB: '17',
+    compareA: 'EDM',
+    compareB: 'FLA',
+    h2hA: 'WSH',
+    h2hB: 'PIT',
     playerType: 'skaters',
     playerSort: 'points',
     playerTeam: 'all',

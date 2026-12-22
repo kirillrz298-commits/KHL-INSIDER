@@ -19,10 +19,10 @@ export async function openSearchModal(initialQuery = '') {
 
   root.innerHTML = `
     <div class="modal-backdrop" id="search-backdrop">
-      <div class="modal-sheet modal-sheet--full" role="dialog" aria-modal="true" aria-label="Поиск в KHL IQ">
+      <div class="modal-sheet modal-sheet--full" role="dialog" aria-modal="true" aria-label="Поиск в NHL IQ">
         <div class="modal-handle"></div>
         <div class="modal-header">
-          <div class="modal-title">Поиск по КХЛ</div>
+          <div class="modal-title">Поиск по НХЛ</div>
           <button type="button" class="icon-btn" id="search-close" aria-label="Закрыть">${icon('x', 18)}</button>
         </div>
         <div class="search-input-wrap">
@@ -30,7 +30,7 @@ export async function openSearchModal(initialQuery = '') {
           <input type="search" id="search-input" placeholder="Команда, матч, игрок или новость..." value="${escapeHtml(initialQuery)}" autocomplete="off" />
         </div>
         <div class="modal-body" id="search-results">
-          <p style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:18px;">Загрузка актуального индекса КХЛ...</p>
+          <p style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:18px;">Загрузка актуального индекса НХЛ...</p>
         </div>
       </div>
     </div>
@@ -46,7 +46,7 @@ export async function openSearchModal(initialQuery = '') {
     if (!q) {
       const quickTeams = (indexData.teams || TEAMS).slice(0, 8);
       resultsEl.innerHTML = `
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Клубы КХЛ</div>
+        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Клубы НХЛ</div>
         <div class="grid-2">
           ${quickTeams.map((t) => `
             <button type="button" class="card card--interactive" style="padding:10px;display:flex;align-items:center;gap:9px;text-align:left;" data-s-team="${t.id}">
@@ -231,7 +231,7 @@ export function openFavoriteTeamsPicker(currentFavIds, onToggle) {
       <div class="modal-sheet modal-sheet--full" role="dialog" aria-modal="true" aria-label="Избранные команды">
         <div class="modal-handle"></div>
         <div class="modal-header">
-          <div class="modal-title">Избранные команды КХЛ</div>
+          <div class="modal-title">Избранные команды НХЛ</div>
           <button type="button" class="icon-btn" id="fav-close" aria-label="Закрыть">${icon('x', 18)}</button>
         </div>
         <div class="search-input-wrap">
